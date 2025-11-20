@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B2B Solar Racking Evaluation Course</title>
+    <meta name="description" content="Free 5-day email course for solar project developers and engineers.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#009fe3',
+                        primaryHover: '#007bb0',
+                        dark: '#1a1a1a',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Utilities */
+        .text-shadow {
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+        .mix-blend-overlay {
+            mix-blend-mode: overlay;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-900 bg-gray-50 antialiased">
+
+    <!-- Sticky Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+            <!-- Logo Area -->
+            <div class="flex items-center gap-2">
+                <div class="bg-primary text-white font-black text-2xl px-2 py-1 rounded-sm tracking-tighter">
+                    SM
+                </div>
+                <span id="nav-title" class="font-bold text-lg tracking-tight text-white shadow-black drop-shadow-md transition-colors duration-300">
+                    Solar Mounts LLC
+                </span>
+            </div>
+
+            <button onclick="scrollToForm()" class="hidden md:block text-sm font-bold px-5 py-2 rounded-full transition-colors bg-white/20 backdrop-blur-sm text-white hover:bg-white/30 border border-white/40" id="nav-cta">
+                Get The Free Course
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="relative min-h-[90vh] flex items-center justify-center pt-20 pb-16 overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="uploaded/image_ccc2eb.jpg" 
+                alt="Commercial Solar Carport" 
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'; this.parentElement.style.backgroundColor='#1a1a1a'"
+            >
+            <!-- Dark overlay gradient -->
+            <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-black/40 md:to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent md:hidden"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-12 gap-12 items-center">
+            <!-- Hero Text -->
+            <div class="md:col-span-7 lg:col-span-7 text-white space-y-6">
+                <div class="inline-block px-3 py-1 border border-primary text-primary font-bold uppercase text-xs tracking-wider bg-black/30 rounded mb-2">
+                    Free 5-Day Email Course
+                </div>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
+                    How To Go From <span class="text-primary">Comparing 10 Racking Suppliers</span> To Confident In Your Selection In 5 Days
+                </h1>
+                <p class="text-lg md:text-xl text-gray-200 font-light leading-relaxed max-w-2xl">
+                    (Without Getting Burned By Hidden Costs, Installer Bankruptcy, Or Failed Inspections)
+                </p>
+                <p class="text-gray-300 text-sm md:text-base italic border-l-2 border-primary pl-4 py-1">
+                    A comprehensive technical guide for developers, engineers, and procurement specialists.
+                </p>
+            </div>
+
+            <!-- Hero Form -->
+            <div class="md:col-span-5 lg:col-span-4 lg:col-start-9">
+                <!-- Form Container -->
+                <div class="bg-white p-6 md:p-8 rounded-xl shadow-xl border-t-4 border-primary">
+                    <div class="form-content" id="form-hero">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4 text-center">
+                            Join The Free 5-Day Course
+                        </h3>
+                        <form class="space-y-4 opt-in-form" data-form-id="hero">
+                            <div>
+                                <label for="firstname-hero" class="block text-sm font-medium text-gray-700 mb-1">
+                                    First Name <span class="text-gray-400 font-normal">(Recommended)</span>
+                                </label>
+                                <input type="text" id="firstname-hero" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary transition-colors outline-none" placeholder="Enter your first name">
+                            </div>
+                            
+                            <div>
+                                <label for="email-hero" class="block text-sm font-medium text-gray-700 mb-1">
+                                    Work Email <span class="text-red-500">*</span>
+                                </label>
+                                <input type="email" id="email-hero" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary transition-colors outline-none" placeholder="name@company.com">
+                            </div>
+
+                            <button type="submit" class="w-full bg-primary hover:bg-primaryHover text-white font-bold py-4 px-6 rounded-lg shadow-lg transform transition-all hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 group">
+                                <span class="btn-text">Send Me The Free Course</span>
+                                <i data-lucide="chevron-down" class="w-5 h-5 rotate-[-90deg] group-hover:translate-x-1 transition-transform"></i>
+                            </button>
+                            
+                            <p class="text-xs text-center text-gray-500 mt-3">
+                                Your data is secure. Unsubscribe at any time.
+                            </p>
+                        </form>
+                    </div>
+                    
+                    <!-- Success State (Hidden by default) -->
+                    <div class="success-message hidden bg-green-50 border border-green-200 rounded-lg p-6 text-center animate-fade-in" id="success-hero">
+                        <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-green-100 mb-4">
+                            <i data-lucide="check" class="w-6 h-6 text-green-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-green-800 mb-2">You're In!</h3>
+                        <p class="text-green-700">Check your inbox for Day 1 of the course.</p>
+                        <button onclick="resetForm('hero')" class="mt-4 text-sm text-green-600 underline hover:text-green-800">Reset Form</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CURRICULUM SECTION -->
+    <section class="py-20 md:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 max-w-3xl mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-900">Here's Everything You'll Learn</h2>
+                <div class="w-20 h-1 mx-auto mb-6 bg-primary"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Day 1 -->
+                <div class="group relative bg-white border border-gray-200 p-8 rounded-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
+                    <div class="absolute top-0 right-0 bg-gray-100 text-gray-500 text-xs font-bold px-3 py-1 rounded-bl-lg rounded-tr-lg">DAY 01</div>
+                    <div class="mb-6 inline-flex items-center justify-center w-12 h-12 rounded-lg bg-primary shadow-lg group-hover:scale-110 transition-transform">
+                        <i data-lucide="hard-hat" class="text-white w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-primary transition-colors">How To Verify Structural Engineering & Load Ratings</h3>
+                    <p class="text-gray-600 italic leading-relaxed text-sm md:text-base">"Stop accepting marketing claims at face value—learn exactly what documentation you need to ensure your system will pass permitting and perform for 25+ years."</p>
+                </div>
+
+                <!-- Day 2 -->
+                <div class="group relative bg-white border border-gray-200 p-8 rounded-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
+                    <div class="absolute top-0 right-0 bg-gray-100 text-gray-500 text-xs font-bold px-3 py-1 rounded-bl-lg rounded-tr-lg">DAY 02</div>
+                    <div class="mb-6 inline-flex items-center justify-center w-12 h-12 rounded-lg bg-primary shadow-lg group-hover:scale-110 transition-transform">
+                        <i data-lucide="bar-chart" class="text-white w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-primary transition-colors">How To Calculate True Installed Cost Per Watt</h3>
+                    <p class="text-gray-600 italic leading-relaxed text-sm md:text-base">"Material price is only 40-60% of total cost. Discover how "cheap" racking can cost you MORE after installation—and how to calculate the real number that matters."</p>
+                </div>
+
+                <!-- Day 3 -->
+                <div class="group relative bg-white border border-gray-200 p-8 rounded-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
+                    <div class="absolute top-0 right-0 bg-gray-100 text-gray-500 text-xs font-bold px-3 py-1 rounded-bl-lg rounded-tr-lg">DAY 03</div>
+                    <div class="mb-6 inline-flex items-center justify-center w-12 h-12 rounded-lg bg-primary shadow-lg group-hover:scale-110 transition-transform">
+                        <i data-lucide="shield" class="text-white w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-primary transition-colors">How To Assess Supplier Stability & Warranty Strength</h3>
+                    <p class="text-gray-600 italic leading-relaxed text-sm md:text-base">"Your 25-year warranty is worthless if the supplier goes bankrupt in Year 3. Learn the financial due diligence questions that separate stable suppliers from risky bets."</p>
+                </div>
+
+                <!-- Day 4 -->
+                <div class="group relative bg-white border border-gray-200 p-8 rounded-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
+                    <div class="absolute top-0 right-0 bg-gray-100 text-gray-500 text-xs font-bold px-3 py-1 rounded-bl-lg rounded-tr-lg">DAY 04</div>
+                    <div class="mb-6 inline-flex items-center justify-center w-12 h-12 rounded-lg bg-primary shadow-lg group-hover:scale-110 transition-transform">
+                        <i data-lucide="chevron-up" class="text-white w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-primary transition-colors">How To Evaluate Installation Efficiency</h3>
+                    <p class="text-gray-600 italic leading-relaxed text-sm md:text-base">"This is where projects get profitable or die. Learn the specific design features that cut installation time by 30-50%—and the red flags that signal field headaches."</p>
+                </div>
+
+                <!-- Day 5 -->
+                <div class="group relative bg-white border border-gray-200 p-8 rounded-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
+                    <div class="absolute top-0 right-0 bg-gray-100 text-gray-500 text-xs font-bold px-3 py-1 rounded-bl-lg rounded-tr-lg">DAY 05</div>
+                    <div class="mb-6 inline-flex items-center justify-center w-12 h-12 rounded-lg bg-primary shadow-lg group-hover:scale-110 transition-transform">
+                        <i data-lucide="file-check" class="text-white w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-primary transition-colors">How To Confirm IRA Domestic Content Compliance</h3>
+                    <p class="text-gray-600 italic leading-relaxed text-sm md:text-base">"Don't leave 10% tax credits on the table. Get the exact documentation checklist you need to maximize IRA benefits and survive an audit."</p>
+                </div>
+                
+                <!-- CTA Card -->
+                <div class="bg-gray-900 rounded-xl p-8 flex flex-col justify-center items-center text-center shadow-xl relative overflow-hidden">
+                     <!-- Background Image for CTA Card -->
+                    <div class="absolute inset-0 z-0 opacity-20">
+                        <img src="uploaded/image_ccc22f.jpg" alt="" class="w-full h-full object-cover mix-blend-overlay" onerror="this.style.display='none'">
+                    </div>
+                    <div class="relative z-10">
+                        <h3 class="text-2xl font-bold text-white mb-4">Ready To Stop Second-Guessing?</h3>
+                        <p class="text-gray-400 mb-6">Get the complete evaluation framework delivered to your inbox.</p>
+                        <button onclick="scrollToForm()" class="bg-primary hover:bg-primaryHover text-white font-bold py-3 px-6 rounded-lg w-full transition-colors">
+                            Get Started Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OPT-IN 2 -->
+    <section id="form-section-1" class="py-16 bg-gray-50 border-y border-gray-200">
+        <div class="max-w-xl mx-auto px-4">
+            <!-- Reused Form Structure -->
+            <div class="bg-white p-6 md:p-8 rounded-xl shadow-xl border-t-4 border-primary">
+                <div class="form-content" id="form-middle">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4 text-center">Join The Free 5-Day Course</h3>
+                    <form class="space-y-4 opt-in-form" data-form-id="middle">
+                        <div>
+                            <label for="firstname-middle" class="block text-sm font-medium text-gray-700 mb-1">
+                                First Name <span class="text-gray-400 font-normal">(Recommended)</span>
+                            </label>
+                            <input type="text" id="firstname-middle" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary transition-colors outline-none" placeholder="Enter your first name">
+                        </div>
+                        <div>
+                            <label for="email-middle" class="block text-sm font-medium text-gray-700 mb-1">
+                                Work Email <span class="text-red-500">*</span>
+                            </label>
+                            <input type="email" id="email-middle" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary transition-colors outline-none" placeholder="name@company.com">
+                        </div>
+                        <button type="submit" class="w-full bg-primary hover:bg-primaryHover text-white font-bold py-4 px-6 rounded-lg shadow-lg transform transition-all hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 group">
+                            <span class="btn-text">Send Me The Free Course</span>
+                            <i data-lucide="chevron-down" class="w-5 h-5 rotate-[-90deg] group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                        <p class="text-xs text-center text-gray-500 mt-3">Your data is secure. Unsubscribe at any time.</p>
+                    </form>
+                </div>
+                <div class="success-message hidden bg-green-50 border border-green-200 rounded-lg p-6 text-center animate-fade-in" id="success-middle">
+                    <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-green-100 mb-4">
+                        <i data-lucide="check" class="w-6 h-6 text-green-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-green-800 mb-2">You're In!</h3>
+                    <p class="text-green-700">Check your inbox for Day 1 of the course.</p>
+                    <button onclick="resetForm('middle')" class="mt-4 text-sm text-green-600 underline hover:text-green-800">Reset Form</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUALIFIER SECTION -->
+    <section class="py-20 md:py-28 bg-dark text-white relative overflow-hidden">
+         <!-- Background texture/image subtle -->
+        <div class="absolute inset-0 z-0 opacity-20">
+             <img src="uploaded/image_ccc340.jpg" class="w-full h-full object-cover" alt="" onerror="this.style.display='none'">
+             <!-- Gradient overlay to ensure text legibility -->
+             <div class="absolute inset-0 bg-gradient-to-b from-[#1a1a1a]/80 to-[#1a1a1a]/95"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 max-w-3xl mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-white">Is This Course For Me?</h2>
+                <div class="w-20 h-1 mx-auto mb-6 bg-primary"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-x-12 gap-y-6 max-w-5xl mx-auto mb-12">
+                <!-- Qualifiers Loop -->
+                <div class="flex items-start gap-4 p-4 bg-white/5 backdrop-blur-sm rounded-lg border border-white/10 hover:bg-white/10 transition-colors">
+                    <div class="flex-shrink-0 mt-1">
+                        <div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center">
+                            <i data-lucide="check" class="w-4 h-4 text-white"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-200 leading-relaxed">You're evaluating 5-10 racking suppliers and struggling to compare them apples-to-apples</p>
+                </div>
+                <div class="flex items-start gap-4 p-4 bg-white/5 backdrop-blur-sm rounded-lg border border-white/10 hover:bg-white/10 transition-colors">
+                    <div class="flex-shrink-0 mt-1">
+                        <div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center">
+                            <i data-lucide="check" class="w-4 h-4 text-white"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-200 leading-relaxed">You're a project developer, EPC, or installer working on commercial or utility-scale solar projects</p>
+                </div>
+                <div class="flex items-start gap-4 p-4 bg-white/5 backdrop-blur-sm rounded-lg border border-white/10 hover:bg-white/10 transition-colors">
+                    <div class="flex-shrink-0 mt-1">
+                        <div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center">
+                            <i data-lucide="check" class="w-4 h-4 text-white"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-200 leading-relaxed">You want to avoid costly mistakes like failed engineering, blown timelines, or bankrupt suppliers</p>
+                </div>
+                <div class="flex items-start gap-4 p-4 bg-white/5 backdrop-blur-sm rounded-lg border border-white/10 hover:bg-white/10 transition-colors">
+                    <div class="flex-shrink-0 mt-1">
+                        <div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center">
+                            <i data-lucide="check" class="w-4 h-4 text-white"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-200 leading-relaxed">You're looking to maximize IRA tax credits through proper domestic content compliance</p>
+                </div>
+                <div class="flex items-start gap-4 p-4 bg-white/5 backdrop-blur-sm rounded-lg border border-white/10 hover:bg-white/10 transition-colors">
+                    <div class="flex-shrink-0 mt-1">
+                        <div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center">
+                            <i data-lucide="check" class="w-4 h-4 text-white"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-200 leading-relaxed">You want to select racking that installs efficiently and protects your project margins</p>
+                </div>
+                <div class="flex items-start gap-4 p-4 bg-white/5 backdrop-blur-sm rounded-lg border border-white/10 hover:bg-white/10 transition-colors">
+                    <div class="flex-shrink-0 mt-1">
+                        <div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center">
+                            <i data-lucide="check" class="w-4 h-4 text-white"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-200 leading-relaxed">You're tired of vague supplier answers and want to know the exact questions to ask</p>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <p class="text-xl text-gray-400 mb-8 font-light">If you checked any of the boxes above...</p>
+                <div class="max-w-xl mx-auto">
+                     <!-- Reused Form Structure -->
+                    <div class="bg-white p-6 md:p-8 rounded-xl shadow-xl border-t-4 border-primary text-left">
+                        <div class="form-content" id="form-qualifier">
+                            <h3 class="text-xl font-bold text-gray-900 mb-4 text-center">Join The Free 5-Day Course</h3>
+                            <form class="space-y-4 opt-in-form" data-form-id="qualifier">
+                                <div>
+                                    <label for="firstname-qualifier" class="block text-sm font-medium text-gray-700 mb-1">
+                                        First Name <span class="text-gray-400 font-normal">(Recommended)</span>
+                                    </label>
+                                    <input type="text" id="firstname-qualifier" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary transition-colors outline-none" placeholder="Enter your first name">
+                                </div>
+                                <div>
+                                    <label for="email-qualifier" class="block text-sm font-medium text-gray-700 mb-1">
+                                        Work Email <span class="text-red-500">*</span>
+                                    </label>
+                                    <input type="email" id="email-qualifier" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary transition-colors outline-none" placeholder="name@company.com">
+                                </div>
+                                <button type="submit" class="w-full bg-primary hover:bg-primaryHover text-white font-bold py-4 px-6 rounded-lg shadow-lg transform transition-all hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 group">
+                                    <span class="btn-text">Send Me The Free Course</span>
+                                    <i data-lucide="chevron-down" class="w-5 h-5 rotate-[-90deg] group-hover:translate-x-1 transition-transform"></i>
+                                </button>
+                                <p class="text-xs text-center text-gray-500 mt-3">Your data is secure. Unsubscribe at any time.</p>
+                            </form>
+                        </div>
+                        <div class="success-message hidden bg-green-50 border border-green-200 rounded-lg p-6 text-center animate-fade-in" id="success-qualifier">
+                            <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-green-100 mb-4">
+                                <i data-lucide="check" class="w-6 h-6 text-green-600"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-green-800 mb-2">You're In!</h3>
+                            <p class="text-green-700">Check your inbox for Day 1 of the course.</p>
+                            <button onclick="resetForm('qualifier')" class="mt-4 text-sm text-green-600 underline hover:text-green-800">Reset Form</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AUTHORITY SECTION -->
+    <section class="py-20 md:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-16 items-center">
+            <div>
+                <div class="mb-6">
+                    <span class="text-primary font-bold tracking-widest uppercase text-sm">About The Author</span>
+                    <h2 class="text-3xl font-bold text-gray-900 mt-2">Solar Mounts LLC</h2>
+                </div>
+                
+                <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                    Solar Mounts LLC is a leading manufacturer of commercial and utility-scale solar racking systems serving all 50 US states.
+                </p>
+                
+                <div class="bg-gray-50 p-6 rounded-xl border-l-4 border-primary mb-8">
+                    <p class="text-gray-700 italic font-medium">
+                        "We're sharing our exact evaluation framework—the same one we wish every project developer used when selecting racking suppliers. Because when you know what to look for, you'll understand why quality matters."
+                    </p>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="check" class="w-5 h-5 text-primary flex-shrink-0"></i>
+                        <span class="text-gray-700">PE-stamped engineering for every project</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="check" class="w-5 h-5 text-primary flex-shrink-0"></i>
+                        <span class="text-gray-700">100% USA-made steel manufactured in Marshall, Michigan</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="check" class="w-5 h-5 text-primary flex-shrink-0"></i>
+                        <span class="text-gray-700">Low-part-count designs optimized for installation efficiency</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="check" class="w-5 h-5 text-primary flex-shrink-0"></i>
+                        <span class="text-gray-700">Vertical integration from engineering through installation</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="check" class="w-5 h-5 text-primary flex-shrink-0"></i>
+                        <span class="text-gray-700">Industry-leading lead times</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="check" class="w-5 h-5 text-primary flex-shrink-0"></i>
+                        <span class="text-gray-700">Hundreds of MW deployed across the US</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative h-full min-h-[400px] rounded-2xl overflow-hidden shadow-2xl group">
+                <img 
+                    src="uploaded/image_ccc340.jpg" 
+                    alt="Solar Mounts Facility and Projects" 
+                    class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    onerror="this.style.display='none'; this.parentElement.classList.add('bg-gray-200'); this.parentElement.innerHTML = '<div class=\'flex items-center justify-center h-full text-gray-400\'>Image Placeholder</div>'"
+                >
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent">
+                    <div class="absolute bottom-0 left-0 p-8">
+                        <p class="text-white font-bold text-lg">Marshall, Michigan</p>
+                        <p class="text-gray-300 text-sm">Manufacturing & Engineering HQ</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER FORM -->
+    <footer class="bg-primary py-20 relative overflow-hidden">
+        <!-- Abstract circles design element -->
+        <div class="absolute top-0 left-0 -ml-20 -mt-20 w-96 h-96 rounded-full bg-white/10 pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 -mr-20 -mb-20 w-96 h-96 rounded-full bg-white/10 pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+                Don't Let Hidden Racking Costs Destroy Your Project Margins
+            </h2>
+            <p class="text-xl text-white/90 mb-12 font-light">
+                Join hundreds of developers and engineers who are upgrading their procurement process.
+            </p>
+            
+            <div class="max-w-xl mx-auto bg-white rounded-xl p-2 shadow-2xl text-left">
+                <div class="p-6 md:p-8">
+                    <div class="form-content" id="form-footer">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4 text-center">Join The Free 5-Day Course</h3>
+                        <form class="space-y-4 opt-in-form" data-form-id="footer">
+                            <div>
+                                <label for="firstname-footer" class="block text-sm font-medium text-gray-700 mb-1">
+                                    First Name <span class="text-gray-400 font-normal">(Recommended)</span>
+                                </label>
+                                <input type="text" id="firstname-footer" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary transition-colors outline-none" placeholder="Enter your first name">
+                            </div>
+                            <div>
+                                <label for="email-footer" class="block text-sm font-medium text-gray-700 mb-1">
+                                    Work Email <span class="text-red-500">*</span>
+                                </label>
+                                <input type="email" id="email-footer" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary transition-colors outline-none" placeholder="name@company.com">
+                            </div>
+                            <button type="submit" class="w-full bg-primary hover:bg-primaryHover text-white font-bold py-4 px-6 rounded-lg shadow-lg transform transition-all hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 group">
+                                <span class="btn-text">Send Me The Free Course</span>
+                                <i data-lucide="chevron-down" class="w-5 h-5 rotate-[-90deg] group-hover:translate-x-1 transition-transform"></i>
+                            </button>
+                            <p class="text-xs text-center text-gray-500 mt-3">Your data is secure. Unsubscribe at any time.</p>
+                        </form>
+                    </div>
+                    <div class="success-message hidden bg-green-50 border border-green-200 rounded-lg p-6 text-center animate-fade-in" id="success-footer">
+                        <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-green-100 mb-4">
+                            <i data-lucide="check" class="w-6 h-6 text-green-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-green-800 mb-2">You're In!</h3>
+                        <p class="text-green-700">Check your inbox for Day 1 of the course.</p>
+                        <button onclick="resetForm('footer')" class="mt-4 text-sm text-green-600 underline hover:text-green-800">Reset Form</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 flex flex-col md:flex-row justify-center items-center gap-6 md:gap-12 text-white/70 text-sm">
+                <span>© 2024 Solar Mounts LLC</span>
+                <a href="#" class="hover:text-white underline decoration-white/30">Privacy Policy</a>
+                <a href="#" class="hover:text-white underline decoration-white/30">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Sticky Navigation Logic
+        const navbar = document.getElementById('navbar');
+        const navTitle = document.getElementById('nav-title');
+        const navCta = document.getElementById('nav-cta');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.remove('bg-transparent', 'py-4');
+                navbar.classList.add('bg-white', 'shadow-md', 'py-3');
+                
+                navTitle.classList.remove('text-white', 'shadow-black');
+                navTitle.classList.add('text-gray-900');
+                
+                navCta.classList.remove('bg-white/20', 'text-white', 'hover:bg-white/30', 'border-white/40');
+                navCta.classList.add('bg-primary', 'text-white', 'hover:bg-primaryHover', 'border-transparent');
+            } else {
+                navbar.classList.add('bg-transparent', 'py-4');
+                navbar.classList.remove('bg-white', 'shadow-md', 'py-3');
+                
+                navTitle.classList.add('text-white', 'shadow-black');
+                navTitle.classList.remove('text-gray-900');
+                
+                navCta.classList.add('bg-white/20', 'text-white', 'hover:bg-white/30', 'border-white/40');
+                navCta.classList.remove('bg-primary', 'text-white', 'hover:bg-primaryHover', 'border-transparent');
+            }
+        });
+
+        // Smooth Scroll
+        function scrollToForm() {
+            document.getElementById('form-section-1').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Form Handling
+        const forms = document.querySelectorAll('.opt-in-form');
+
+        forms.forEach(form => {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const formId = form.getAttribute('data-form-id');
+                const btn = form.querySelector('button');
+                const btnText = form.querySelector('.btn-text');
+                
+                // Loading State
+                const originalText = btnText.textContent;
+                btnText.textContent = 'Processing...';
+                btn.disabled = true;
+                btn.classList.add('opacity-75', 'cursor-not-allowed');
+
+                // Simulate API Call
+                setTimeout(() => {
+                    // Hide form content
+                    document.getElementById(`form-${formId}`).classList.add('hidden');
+                    // Show success message
+                    const successMsg = document.getElementById(`success-${formId}`);
+                    successMsg.classList.remove('hidden');
+                    // Re-init lucide icons for the checkmark in the new content
+                    lucide.createIcons();
+                    
+                    // Reset Button state (for when they reset the form)
+                    btnText.textContent = originalText;
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-75', 'cursor-not-allowed');
+                    
+                    // Clear inputs
+                    form.reset();
+                }, 1500);
+            });
+        });
+
+        // Reset Form Logic
+        function resetForm(id) {
+            document.getElementById(`success-${id}`).classList.add('hidden');
+            document.getElementById(`form-${id}`).classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
